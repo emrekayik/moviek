@@ -1,0 +1,9 @@
+# This file ensures the ml-25m directory structure is tracked by Git
+# The actual MovieLens dataset files are ignored via .gitignore
+#
+# To setup the dataset, run:
+#   ./scripts/init-data.sh (Linux/Mac)
+#   scripts\init-data.bat (Windows)
+#
+# Or download manually from:
+#   https://grouplens.org/datasets/movielens/25m/

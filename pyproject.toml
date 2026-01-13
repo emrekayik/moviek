@@ -1,0 +1,14 @@
+[project]
+name = "moviek"
+version = "0.1.0"
+description = "Film recommendation System"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "lightfm-next",
+    "streamlit",
+    "numpy",
+    "scipy",
+    "pandas",
+    "scikit-learn"
+]

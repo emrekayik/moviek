@@ -1,0 +1,153 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.11kB 0.0s done
+#1 DONE 0.1s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 ...
+
+#3 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 1.1s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:b6afd42430b15f2d2a4c5a02b919e98a525b785b1aaff16747d2f623364e39b6
+#4 resolve docker.io/docker/dockerfile:1@sha256:b6afd42430b15f2d2a4c5a02b919e98a525b785b1aaff16747d2f623364e39b6 0.1s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/python:3.10-slim
+#5 ...
+
+#6 [auth] library/python:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#7 [internal] load metadata for ghcr.io/astral-sh/uv:latest
+#7 DONE 1.7s
+
+#5 [internal] load metadata for docker.io/library/python:3.10-slim
+#5 DONE 1.9s
+
+#8 [internal] load .dockerignore
+#8 transferring context: 1.06kB done
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 DONE 0.0s
+
+#10 FROM ghcr.io/astral-sh/uv:latest@sha256:15f68a476b768083505fe1dbfcc998344d0135f0ca1b8465c4760b323904f05a
+#10 resolve ghcr.io/astral-sh/uv:latest@sha256:15f68a476b768083505fe1dbfcc998344d0135f0ca1b8465c4760b323904f05a 0.1s done
+#10 DONE 0.1s
+
+#11 [base 1/8] FROM docker.io/library/python:3.10-slim@sha256:7b68a5fa7cf0d20b4cedb1dc9a134fdd394fe27edbc4c2519756c91d21df2313
+#11 resolve docker.io/library/python:3.10-slim@sha256:7b68a5fa7cf0d20b4cedb1dc9a134fdd394fe27edbc4c2519756c91d21df2313
+#11 resolve docker.io/library/python:3.10-slim@sha256:7b68a5fa7cf0d20b4cedb1dc9a134fdd394fe27edbc4c2519756c91d21df2313 0.1s done
+#11 DONE 0.1s
+
+#9 [internal] load build context
+#9 transferring context: 294.98kB 0.0s done
+#9 DONE 0.1s
+
+#12 [base 2/8] RUN apt-get update && apt-get install -y     build-essential     gcc     curl     && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [base 3/8] COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/uv
+#13 CACHED
+
+#14 [base 4/8] WORKDIR /app
+#14 CACHED
+
+#15 [base 5/8] COPY pyproject.toml uv.lock* ./
+#15 DONE 0.2s
+
+#16 [base 6/8] RUN uv sync --frozen || uv sync
+#16 1.367 Using CPython 3.10.19 interpreter at: /usr/local/bin/python3
+#16 1.370 Creating virtual environment at: .venv
+#16 3.476 Downloading streamlit (8.6MiB)
+#16 3.481 Downloading numpy (16.0MiB)
+#16 3.489 Downloading pyarrow (45.4MiB)
+#16 3.499 Downloading pandas (12.2MiB)
+#16 3.501 Downloading scipy (35.9MiB)
+#16 3.505 Downloading scikit-learn (9.2MiB)
+#16 3.508 Downloading pydeck (6.6MiB)
+#16 3.510 Downloading pillow (6.7MiB)
+#16 11.07    Building lightfm-next==1.19.0
+#16 52.33  Downloaded pydeck
+#16 53.00  Downloaded pillow
+#16 59.46  Downloaded streamlit
+#16 60.71  Downloaded scikit-learn
+#16 64.34       Built lightfm-next==1.19.0
+#16 71.77  Downloaded pandas
+#16 76.98  Downloaded numpy
+#16 108.7  Downloaded scipy
+#16 112.7  Downloaded pyarrow
+#16 112.7 Prepared 42 packages in 2m 00s
+#16 113.0 Installed 42 packages in 296ms
+#16 113.0  + altair==6.0.0
+#16 113.0  + attrs==25.4.0
+#16 113.0  + blinker==1.9.0
+#16 113.0  + cachetools==6.2.4
+#16 113.0  + certifi==2025.11.12
+#16 113.0  + charset-normalizer==3.4.4
+#16 113.0  + click==8.3.1
+#16 113.0  + gitdb==4.0.12
+#16 113.0  + gitpython==3.1.45
+#16 113.0  + idna==3.11
+#16 113.0  + jinja2==3.1.6
+#16 113.0  + joblib==1.5.3
+#16 113.0  + jsonschema==4.25.1
+#16 113.0  + jsonschema-specifications==2025.9.1
+#16 113.0  + lightfm-next==1.19.0
+#16 113.0  + markupsafe==3.0.3
+#16 113.0  + narwhals==2.14.0
+#16 113.0  + numpy==2.2.6
+#16 113.0  + packaging==25.0
+#16 113.0  + pandas==2.3.3
+#16 113.0  + pillow==12.0.0
+#16 113.0  + protobuf==6.33.2
+#16 113.0  + pyarrow==22.0.0
+#16 113.0  + pydeck==0.9.1
+#16 113.0  + python-dateutil==2.9.0.post0
+#16 113.0  + pytz==2025.2
+#16 113.0  + referencing==0.37.0
+#16 113.0  + requests==2.32.5
+#16 113.0  + rpds-py==0.30.0
+#16 113.0  + scikit-learn==1.7.2
+#16 113.0  + scipy==1.15.3
+#16 113.0  + six==1.17.0
+#16 113.0  + smmap==5.0.2
+#16 113.0  + streamlit==1.52.2
+#16 113.0  + tenacity==9.1.2
+#16 113.0  + threadpoolctl==3.6.0
+#16 113.0  + toml==0.10.2
+#16 113.0  + tornado==6.5.4
+#16 113.0  + typing-extensions==4.15.0
+#16 113.0  + tzdata==2025.3
+#16 113.0  + urllib3==2.6.2
+#16 113.0  + watchdog==6.0.0
+#16 DONE 114.2s
+
+#17 [base 7/8] COPY src ./src
+#17 DONE 0.4s
+
+#18 [base 8/8] RUN mkdir -p /app/data
+#18 DONE 0.6s
+
+#19 exporting to image
+#19 exporting layers
+#19 exporting layers 28.0s done
+#19 exporting manifest sha256:fa0c0a6d16508ca1dde0cd8248f4103ff9e47cf8fa8dac268cf5d40be5d92125 0.1s done
+#19 exporting config sha256:1325c4d5a7de08ad088d0b679a2f30289cca20891c2eb95cc6e1b26db890983e
+#19 exporting config sha256:1325c4d5a7de08ad088d0b679a2f30289cca20891c2eb95cc6e1b26db890983e 0.1s done
+#19 exporting attestation manifest sha256:fcc2254e01f5fb3d717f9be094ef9efb067e71a9e2bfe2ad660b01c06e025629
+#19 exporting attestation manifest sha256:fcc2254e01f5fb3d717f9be094ef9efb067e71a9e2bfe2ad660b01c06e025629 0.1s done
+#19 exporting manifest list sha256:1b60a16d87a23617cf97af7eb9c44d14dca5403dec8ef9d78a51155181846fb2
+#19 exporting manifest list sha256:1b60a16d87a23617cf97af7eb9c44d14dca5403dec8ef9d78a51155181846fb2 0.1s done
+#19 naming to docker.io/library/moviek-test:latest 0.0s done
+#19 unpacking to docker.io/library/moviek-test:latest
+#19 unpacking to docker.io/library/moviek-test:latest 26.9s done
+#19 DONE 55.5s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - FromAsCasing: 'as' and 'FROM' keywords' casing do not match (line 4)

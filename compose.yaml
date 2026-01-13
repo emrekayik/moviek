@@ -1,0 +1,45 @@
+# Docker Compose configuration for moviek application
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: moviek_app
+    volumes:
+      # Mount source code for development hot-reload
+      - ./src:/app/src
+      # Mount data directory for movie data persistence
+      - ./data:/app/data
+    ports:
+      - "8501:8501"
+    environment:
+      - UV_LINK_MODE=copy
+      - PYTHON_VERSION=3.10
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+
+# Optional: Add database or cache services below if needed
+# Example PostgreSQL configuration:
+#   db:
+#     image: postgres:15-alpine
+#     container_name: moviek_db
+#     restart: always
+#     environment:
+#       - POSTGRES_DB=moviek
+#       - POSTGRES_USER=moviek
+#       - POSTGRES_PASSWORD=changeme
+#     volumes:
+#       - db-data:/var/lib/postgresql/data
+#     ports:
+#       - "5432:5432"
+#     healthcheck:
+#       test: ["CMD", "pg_isready", "-U", "moviek"]
+#       interval: 10s
+#       timeout: 5s
+#       retries: 5
+
+# volumes:
+#   db-data:

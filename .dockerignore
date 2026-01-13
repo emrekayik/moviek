@@ -1,0 +1,74 @@
+# Include any files or directories that you don't want to be copied to your
+# container here (e.g., local build artifacts, temporary files, etc.).
+
+# Python
+**/__pycache__
+**/*.py[cod]
+**/*$py.class
+**/*.so
+**/.Python
+**/.venv
+**/venv/
+**/ENV/
+**/env/
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.coverage
+**/*.cover
+**/.hypothesis/
+
+# IDE
+**/.vscode
+**/.idea
+**/.DS_Store
+**/.vs
+**/.classpath
+**/.project
+**/.settings
+**/.toolstarget
+
+# Git
+**/.git
+**/.gitignore
+**/.gitattributes
+
+# Docker
+**/.dockerignore
+**/Dockerfile*
+**/docker-compose*
+**/compose.y*ml
+
+# Documentation
+LICENSE
+README.md
+README.Docker.md
+**/*.md
+
+# Environment and secrets
+**/.env
+**/.env.*
+**/secrets.dev.yaml
+**/values.dev.yaml
+
+# Build artifacts
+**/bin
+**/obj
+**/dist
+**/build
+**/*.egg-info
+**/.eggs
+
+# Project specific
+**/.zed
+**/charts
+**/node_modules
+**/npm-debug.log
+**/*.*proj.user
+**/*.dbmdl
+**/*.jfm
+
+# Keep data directory structure but ignore its contents in the image
+# (will be mounted as volume in compose)
+data/*
+!data/.gitkeep

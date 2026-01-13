@@ -1,0 +1,20 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Data directory (keep structure, ignore contents)
+/data/*
+!/data/.gitkeep
+!/data/ml-25m/
+/data/ml-25m/*
+!/data/ml-25m/.gitkeep
+
+# ides
+/.zed/
